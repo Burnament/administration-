@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install .
@@ -38,7 +38,7 @@ jobs:
           request = json.loads(path.read_text())
           run(request, json.loads(Path('config/registry.json').read_text()), 'inbox/return')
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: accepted-return-${{ github.run_id }}-${{ github.run_attempt }}
           path: inbox/return/
