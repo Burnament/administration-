@@ -1,50 +1,52 @@
-# Research Project Template
+# Burnament administration
 
-This repository is a **minimal template for research and data science projects** that combine code, documentation, and a project website.
+The tournament control repository. Administration owns reviewed experiment requests,
+the model registry, shared contracts and result acceptance. Models remain separate
+repositories; they own their engines, containers, input adapters and run outputs.
 
-It includes:
-
-* a clean project structure (`src`, `data`, `docs`, `tests`, etc.)
-* a documentation website built with **MkDocs + Material**
-* automatic deployment to **GitHub Pages** using GitHub Actions
-* development history files (changelog, roadmap, dev log)
-* an `AGENTS.md` file with guidance for AI coding agents
-
-The website is built from the `docs/` folder and automatically deployed when changes are pushed.
-
----
-
-# Enable the Website
-
-After creating a repository from this template you must enable GitHub Pages once.
-
-1. Go to **Settings → Pages**
-2. Under **Build and deployment**, choose
-   **Source: GitHub Actions**
-
-The site will then deploy automatically on push.
-
-Your site will appear at:
-
-```
-https://<your-username>.github.io/<repository-name>/
+```text
+administration- / reviewed request + pinned worker commit
+    → model repository / tournament.yml
+    → result bundle + receipt / GitHub Actions artifact
+    → administration- / verified return + acceptance record
+    → durable data lake and reviewed cross-model analysis (not yet configured)
 ```
 
----
+## Local checks
 
-# Preview Locally
-
-```
-pip install mkdocs mkdocs-material
-mkdocs serve
-```
-
-Then open:
-
-```
-http://127.0.0.1:8000
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+pytest
+mkdocs build --strict
 ```
 
----
+`requests/integration-smoke.json` is a synthetic integration test. Replace its zero
+`target_commit` with the reviewed full SHA of the model repository after committing
+and publishing its worker workflow. Keep `target_ref` pointing to a branch/tag at that
+SHA. The zero placeholder deliberately cannot dispatch. `config/registry.json` permits
+only explicitly registered model repositories.
 
-Use **"Use this template"** on GitHub to start a new project.
+```sh
+burnament-admin validate requests/integration-smoke.json
+# Explicitly starts a GitHub workflow; requires gh and a scoped GH_TOKEN:
+burnament-admin run requests/integration-smoke.json --output inbox/smoke-001
+```
+
+Alternatively run **Coordinate tournament request** in Actions. Configure
+`BURNAMENT_WORKER_TOKEN` with Actions read/write and Contents read on participating
+worker repositories. Prefer short-lived GitHub App installation tokens at scale; the
+starter accepts a fine-grained token stored as a secret. Do not pass it to the worker.
+The coordinator dispatches, waits up to 30 minutes, downloads a named artifact and
+recomputes metrics before accepting. A failed/expired/mismatched run is rejected.
+The ordinary per-repository `GITHUB_TOKEN` does not provide cross-repository authority.
+
+See [the coordination guide](docs/coordination.md), [contract ownership](docs/contracts.md)
+and [existing ELMFIRE evidence](docs/elmfire-history.md). Shared schema snapshots are
+under `src/firebench/schemas/`; each model adopts reviewed contract versions through PRs.
+
+This first executable action is **normalize**: validate and return prepared perimeter
+snapshots. It does not provision cloud resources, fetch real inputs or run a simulator.
+Real simulation actions require model-specific adapters and tests. Artifacts expire;
+archive accepted returns into durable object storage before retention ends.

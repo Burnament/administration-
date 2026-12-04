@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "burnament-administration"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["jsonschema[format-nongpl]>=4.23,<5", "shapely>=2,<3", "pyproj>=3.6,<4"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
+[project.scripts]
+burnament-admin = "burnament_admin.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+firebench = ["schemas/*.json"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=burnament_admin --cov=firebench --cov-report=term-missing --cov-fail-under=90"

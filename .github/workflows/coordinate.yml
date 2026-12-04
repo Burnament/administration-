@@ -1,0 +1,46 @@
+name: Coordinate tournament request
+on:
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Reviewed request JSON below requests/ (replace placeholder worker SHA first)
+        required: true
+        default: requests/integration-smoke.json
+permissions:
+  contents: read
+jobs:
+  coordinate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Dispatch and retrieve verified return
+        env:
+          GH_TOKEN: ${{ secrets.BURNAMENT_WORKER_TOKEN }}
+          REQUEST_PATH: ${{ inputs.request_path }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from burnament_admin.cli import run
+          if not os.environ.get('GH_TOKEN'):
+              raise ValueError('Configure BURNAMENT_WORKER_TOKEN; the default token cannot dispatch across repositories')
+          root = Path('requests').resolve()
+          path = Path(os.environ['REQUEST_PATH']).resolve()
+          if not path.is_relative_to(root) or not path.is_file():
+              raise ValueError('Select a tracked request file below requests/')
+          request = json.loads(path.read_text())
+          run(request, json.loads(Path('config/registry.json').read_text()), 'inbox/return')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accepted-return-${{ github.run_id }}-${{ github.run_attempt }}
+          path: inbox/return/
+          if-no-files-found: error
+          retention-days: 30

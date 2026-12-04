@@ -1,31 +1,29 @@
-# basic_OASIS
+<div class="eyebrow">BURNAMENT / ADMINISTRATION</div>
 
-`basic_OASIS` is a lightweight MkDocs + Material starter for clear project documentation. It is designed to stay minimal, readable, and easy to extend.
+# Coordinate the tournament.<br>Keep the evidence.
 
-[Explore Examples](examples.md){ .md-button .md-button--primary }
-[View Repository](https://github.com/CU-ESIIL/basic_OASIS){ .md-button }
+This repository defines what participating models should do and verifies what comes
+back. Each model keeps its own engine, inputs and runtime in an independent repository.
 
-<div class="grid cards" markdown>
+[Coordination guide](coordination.md){ .md-button .md-button--primary }
+[Shared contracts](contracts.md){ .md-button }
 
-- **Code**
+## Requests flow out. Results return.
 
-  ---
+1. Review an experiment request in this repository.
+2. Pin a registered model repository and its exact worker commit.
+3. Dispatch its `tournament.yml` workflow with a unique transport ID.
+4. Pull the completed artifact back into the admin workflow.
+5. Verify identity, checksums, snapshot times, polygon QA and recalculated metrics.
+6. Retain an acceptance record; archive and review before scientific analysis.
 
-  Capture setup steps, scripts, and reproducible snippets in one place.
+!!! info "Integration stage"
+    The executable action currently normalizes prepared model perimeters. The smoke
+    request uses synthetic squares. Actual engine execution, cloud infrastructure and
+    durable lake publication are not configured services.
 
-- **Data**
+## Existing evidence
 
-  ---
-
-  Document data access, formats, and provenance so work stays transparent.
-
-- **Docs**
-
-  ---
-
-  Write concise guides that future contributors can quickly understand.
-
-</div>
-
-!!! note "Template-first by design"
-    This site is intentionally minimal. Start simple, then extend only what your project needs.
+The proposal repository `CU-ESIIL/on_growth_and_form` contains earlier ELMFIRE cases,
+arrival-time rasters and figures. Treat those runs as historical evidence with their
+own provenance. [Read the import status](elmfire-history.md) before reusing them.
