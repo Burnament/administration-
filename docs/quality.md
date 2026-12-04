@@ -37,8 +37,9 @@ python automation/org.py collect --output docs/transparency
 ```
 
 Public collection resolves each repo's default branch to a commit before reading the
-three files, and records their content hashes. It also records the latest observable
-Actions run and its own commit. Unavailable repos, malformed logs, missing guidance
+three files, and records their content hashes. It also records up to 100 recent observable
+Actions runs per repo, their conclusions/states, source commits and links. This is a
+bounded snapshot, not a complete historical audit. Unavailable repos, malformed logs, missing guidance
 and API errors remain visible; they are not silently counted as ready. Local previews
 are marked working-tree snapshots, not proof of committed/public evidence.
 
@@ -65,3 +66,6 @@ normalization and uncertainty before approving public model results.
 The registry `config/registry.json` remains the dispatch allowlist. The organization
 inventory is descriptive and does not register or authorize workers. Scores and AI
 summaries are derived evidence; neither automatically approves a scientific claim.
+
+
+Workflow implementation references: [reusable workflow configuration](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations) and [GitHub Pages workflow permissions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

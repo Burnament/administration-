@@ -67,10 +67,11 @@ def api(url):
 
 def collect(inventory, local_root=None):
     repos = []
+    clean_error = lambda exc: str(exc).replace(str(Path(local_root).resolve()), '[local-root]') if local_root else str(exc)
     for repo in inventory['repositories']:
         record = dict(repository=repo['repository'], role=repo['role'], website=repo['website'],
                       commit=None, content_origin='working-tree' if local_root else 'github-pinned-commit',
-                      readiness={}, entries=[], errors=[], files={}, latest_workflow=None)
+                      readiness={}, entries=[], errors=[], files={}, latest_workflow=None, recent_workflows=[])
         try:
             if local_root:
                 root = Path(local_root) / repo['name']
@@ -85,9 +86,10 @@ def collect(inventory, local_root=None):
                     result = api('https://api.github.com/repos/' + repo['repository'] + '/contents/' + name + '?ref=' + record['commit'])
                     return base64.b64decode(result['content']).decode('utf-8')
                 try:
-                    runs = api('https://api.github.com/repos/' + repo['repository'] + '/actions/runs?per_page=1')['workflow_runs']
+                    runs = api('https://api.github.com/repos/' + repo['repository'] + '/actions/runs?per_page=100')['workflow_runs']
+                    record['recent_workflows'] = [{k: run.get(k) for k in ['id', 'name', 'status', 'conclusion', 'head_sha', 'html_url', 'updated_at']} for run in runs]
                     if runs:
-                        record['latest_workflow'] = {k: runs[0].get(k) for k in ['id', 'name', 'status', 'conclusion', 'head_sha', 'html_url', 'updated_at']}
+                        record['latest_workflow'] = record['recent_workflows'][0]
                 except (HTTPError, OSError, KeyError) as exc:
                     record['errors'].append('Workflow metadata unavailable: ' + str(exc))
             for name in ['AGENTS.md', 'agent.md', 'PROMPT_LOG.jsonl']:
@@ -99,9 +101,9 @@ def collect(inventory, local_root=None):
                     if name == 'agent.md' and 'AGENTS.md' not in text: raise ValueError('agent.md lacks canonical link')
                 except (OSError, HTTPError, ValueError, KeyError) as exc:
                     record['readiness'][name] = False
-                    record['errors'].append(name + ': ' + str(exc))
+                    record['errors'].append(name + ': ' + clean_error(exc))
         except (OSError, HTTPError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
-            record['errors'].append(str(exc))
+            record['errors'].append(clean_error(exc))
         repos.append(record)
     return dict(schema_version=VERSION, collected_at=datetime.now(timezone.utc).isoformat(),
                 source='local-preview' if local_root else 'public-github', repositories=repos)
@@ -151,6 +153,16 @@ def render(snapshot, output):
         w = r['latest_workflow']
         ci = 'Not collected' if not w else f"[{w['conclusion'] or w['status']}]({w['html_url']})"
         statement.append(f"| [{r['repository']}](https://github.com/{r['repository']}) | {r['role']} | {state} | {len(r['entries'])} | {ci} |")
+    statement += ['', '## Recent organization CI/CD activity', '',
+                  'GitHub collection retains up to 100 recent workflow runs per repository in the',
+                  'download, with their source commits and links. This is a bounded activity',
+                  'snapshot, not an exhaustive historical audit or evidence that AI caused outcomes.', '',
+                  '| Repository | Observed runs | Reported conclusions / states |',
+                  '| --- | ---: | --- |']
+    for r in repos:
+        states = Counter(w.get('conclusion') or w.get('status') or 'unknown' for w in r.get('recent_workflows', []))
+        counts = ', '.join(f'{k}: {v}' for k, v in sorted(states.items())) or 'Not collected / unavailable'
+        statement.append(f"| {r['repository']} | {sum(states.values())} | {counts} |")
     statement += ['', 'Workflow observations refer to the linked run and its commit. They may predate',
                   'the collected commit and are not a claim that the current tree passed CI.', '', '## Recorded uses and effects', '']
     for repo, e in sorted(entries, key=lambda x: (x[1]['timestamp'], x[0], x[1]['id']), reverse=True):

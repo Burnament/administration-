@@ -1,5 +1,12 @@
 # Changelog
 
+## Organization orchestration and transparency — 2026-12-04
+
+- Add an explicit sixteen-repository inventory and centralized reusable quality/Pages workflows.
+- Add prompt-log validation, source-pinned public collection, evolving AI disclosure and activity/validation plots.
+- Keep dispatch acceptance and quality oversight here; move evaluation to analytics and public communication to public_dashboard.
+- Preserve the dispatch allowlist and independently managed model sites.
+
 ## Repository roles and agent readiness — 2026-12-04
 
 - Define repository ownership, canonical agent guidance, discovery pointer and append-only public prompt-log conventions.

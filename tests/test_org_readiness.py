@@ -55,3 +55,38 @@ def test_local_collection_records_gaps_and_escaped_content(tmp_path, entry):
     assert 'categories.svg' in exported['charts']
     (repo / 'agent.md').unlink()
     with pytest.raises(ValueError): org.validate_checkout(repo)
+
+
+def test_public_collection_pins_file_reads_and_keeps_ci_commit(monkeypatch, entry):
+    import base64
+    seen = []
+    def fake_api(url):
+        seen.append(url)
+        if '/commits/' in url: return {'sha': 'a' * 40}
+        if '/contents/' in url:
+            assert url.endswith('?ref=' + 'a' * 40)
+            text = json.dumps(entry) if 'PROMPT_LOG' in url else 'Read AGENTS.md'
+            return {'content': base64.b64encode(text.encode()).decode()}
+        if '/actions/' in url:
+            return {'workflow_runs': [dict(id=1, name='checks', status='completed', conclusion='success',
+                head_sha='b' * 40, html_url='https://github.com/Burnament/test/actions/runs/1', updated_at=entry['timestamp'])]}
+        return {'default_branch': 'main'}
+    monkeypatch.setattr(org, 'api', fake_api)
+    inventory = dict(repositories=[dict(name='test', repository='Burnament/test', role='model', website='https://example.invalid/')])
+    snapshot = org.collect(inventory)
+    row = snapshot['repositories'][0]
+    assert row['commit'] == 'a' * 40
+    assert row['latest_workflow']['head_sha'] == 'b' * 40
+    assert row['content_origin'] == 'github-pinned-commit'
+    assert not row['errors'] and row['entries'] == [entry]
+    assert len(row['files']) == 3
+
+
+def test_record_cli_is_append_only(tmp_path, entry, monkeypatch):
+    path = tmp_path / 'entry.json'; path.write_text(json.dumps(entry))
+    import sys
+    monkeypatch.setattr(sys, 'argv', ['org', 'record', '--root', str(tmp_path), '--entry', str(path)])
+    org.main()
+    before = (tmp_path / 'PROMPT_LOG.jsonl').read_bytes()
+    with pytest.raises(ValueError, match='Duplicate'): org.main()
+    assert (tmp_path / 'PROMPT_LOG.jsonl').read_bytes() == before

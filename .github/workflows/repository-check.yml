@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Burnament/administration-
+          ref: ${{ github.repository == 'Burnament/administration-' && github.sha || 'main' }}
           path: control
           persist-credentials: false
       - uses: actions/setup-python@v7
