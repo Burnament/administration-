@@ -7,14 +7,16 @@ import tomllib
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--root', default='.'); args = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('--root', default='.'); p.add_argument('--install-only', action='store_true'); args = p.parse_args()
     root = Path(args.root).resolve()
     project = tomllib.loads((root / 'pyproject.toml').read_text())
     extras = project.get('project', {}).get('optional-dependencies', {})
     selected = [x for x in ['dev', 'elmfire'] if x in extras]
     package = '.[' + ','.join(selected) + ']' if selected else '.'
-    for command in [[sys.executable, '-m', 'pip', 'install', '-e', package],
-                    [sys.executable, str(Path(__file__).with_name('org.py')), 'validate', '--root', str(root)],
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-e', package], cwd=root, check=True)
+    if args.install_only:
+        return
+    for command in [[sys.executable, str(Path(__file__).with_name('org.py')), 'validate', '--root', str(root)],
                     [sys.executable, '-m', 'pytest'],
                     [sys.executable, '-m', 'mkdocs', 'build', '--strict']]:
         subprocess.run(command, cwd=root, check=True)

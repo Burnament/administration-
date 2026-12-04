@@ -90,3 +90,18 @@ def test_record_cli_is_append_only(tmp_path, entry, monkeypatch):
     before = (tmp_path / 'PROMPT_LOG.jsonl').read_bytes()
     with pytest.raises(ValueError, match='Duplicate'): org.main()
     assert (tmp_path / 'PROMPT_LOG.jsonl').read_bytes() == before
+
+
+@pytest.mark.parametrize('with_raster', [True, False])
+def test_shared_install_only_selects_existing_extras(tmp_path, monkeypatch, with_raster):
+    spec = importlib.util.spec_from_file_location('shared_check', Path(__file__).parents[1] / 'automation/repository_check.py')
+    checker = importlib.util.module_from_spec(spec); spec.loader.exec_module(checker)
+    extra = 'elmfire = []\n' if with_raster else ''
+    (tmp_path / 'pyproject.toml').write_text('[project.optional-dependencies]\ndev = []\n' + extra)
+    calls = []
+    monkeypatch.setattr(checker.subprocess, 'run', lambda command, **kw: calls.append(command))
+    import sys
+    monkeypatch.setattr(sys, 'argv', ['check', '--root', str(tmp_path), '--install-only'])
+    checker.main()
+    assert len(calls) == 1
+    assert calls[0][-1] == ('.[dev,elmfire]' if with_raster else '.[dev]')

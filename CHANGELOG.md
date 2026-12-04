@@ -1,5 +1,10 @@
 # Changelog
 
+## Shared Pages dependency correction — 2026-12-04
+
+- Reuse the quality-check dependency selector during Pages builds so optional importer tests receive their required raster dependency.
+- Diagnose the published analytics/ELMFIRE failures from Actions job logs; retain all tests rather than skipping the failing imports.
+
 ## Organization orchestration and transparency — 2026-12-04
 
 - Add an explicit sixteen-repository inventory and centralized reusable quality/Pages workflows.

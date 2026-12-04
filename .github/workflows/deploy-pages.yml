@@ -20,7 +20,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[dev]'
+      - uses: actions/checkout@v7
+        with:
+          repository: Burnament/administration-
+          ref: ${{ github.repository == 'Burnament/administration-' && github.sha || 'main' }}
+          path: .burnament-control
+          persist-credentials: false
+      - name: Install the same test dependencies as shared quality checks
+        run: python .burnament-control/automation/repository_check.py --root . --install-only
       - run: pytest
       - name: Aggregate public organization evidence
         if: inputs.role == 'orchestration'
