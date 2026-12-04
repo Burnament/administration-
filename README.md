@@ -50,3 +50,13 @@ This first executable action is **normalize**: validate and return prepared peri
 snapshots. It does not provision cloud resources, fetch real inputs or run a simulator.
 Real simulation actions require model-specific adapters and tests. Artifacts expire;
 archive accepted returns into durable object storage before retention ends.
+
+
+## Organization responsibilities
+
+The public front door and leaderboard presentation live in
+[public_dashboard](https://github.com/Burnament/public_dashboard).
+[Analytics](https://github.com/Burnament/analytics) owns scoring and evaluation.
+Administration owns reusable CI/CD, orchestration, communication, acceptance and
+[quality/AI transparency oversight](docs/quality.md). Each model owns its own site.
+See [agent readiness](AGENTS.md) and `config/organization.json` for the repository map.

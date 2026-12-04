@@ -1,4 +1,4 @@
-name: Administration checks
+name: Administration quality checks
 on:
   push:
   pull_request:
@@ -6,12 +6,4 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -e '.[dev]'
-      - run: pytest
-      - run: mkdocs build --strict
+    uses: ./.github/workflows/repository-check.yml

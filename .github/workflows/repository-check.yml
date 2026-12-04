@@ -1,0 +1,31 @@
+name: Shared repository quality checks
+on:
+  workflow_call:
+    inputs:
+      repository:
+        type: string
+        default: ''
+      ref:
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.repository || github.repository }}
+          ref: ${{ inputs.ref || github.sha }}
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Burnament/administration-
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python control/automation/repository_check.py --root target

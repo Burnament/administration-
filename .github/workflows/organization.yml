@@ -1,0 +1,64 @@
+name: Organization quality oversight
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
+  repository_dispatch:
+    types: [repository-updated]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    outputs:
+      repositories: ${{ steps.matrix.outputs.repositories }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json, os
+          rows = json.load(open('config/organization.json'))['repositories']
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('repositories=' + json.dumps([r['repository'] for r in rows]) + '\n')
+          PY
+  checks:
+    needs: inventory
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        repository: ${{ fromJSON(needs.inventory.outputs.repositories) }}
+    uses: ./.github/workflows/repository-check.yml
+    with:
+      repository: ${{ matrix.repository }}
+      ref: main
+  summary:
+    if: always()
+    needs: [inventory, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Capture public workflow and AI-log snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX_RESULT: ${{ needs.checks.result }}
+        run: |
+          python automation/org.py collect --output reports/transparency
+          python - <<'PY'
+          import os
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## Organization quality oversight\n\n')
+              f.write('Cross-repository check result: **' + os.environ['MATRIX_RESULT'] + '**.\n\n')
+              f.write('Per-repository results are in the matrix jobs. The transparency artifact retains collection gaps and pinned source commits.\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: organization-transparency-${{ github.run_id }}
+          path: reports/transparency

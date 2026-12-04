@@ -1,29 +1,27 @@
 <div class="eyebrow">BURNAMENT / ADMINISTRATION</div>
 
-# Coordinate the tournament.<br>Keep the evidence.
+# Coordinate. Communicate. Verify.
 
-This repository defines what participating models should do and verifies what comes
-back. Each model keeps its own engine, inputs and runtime in an independent repository.
+Administration owns CI/CD definitions, experiment orchestration, request/return
+communication, shared contracts and quality oversight across Burnament repositories.
 
-[Coordination guide](coordination.md){ .md-button .md-button--primary }
-[Shared contracts](contracts.md){ .md-button }
+[Public dashboard](https://burnament.github.io/public_dashboard/){ .md-button .md-button--primary }
+[Quality and agent readiness](quality.md){ .md-button }
 
-## Requests flow out. Results return.
+## Repository responsibilities
 
-1. Review an experiment request in this repository.
-2. Pin a registered model repository and its exact worker commit.
-3. Dispatch its `tournament.yml` workflow with a unique transport ID.
-4. Pull the completed artifact back into the admin workflow.
-5. Verify identity, checksums, snapshot times, polygon QA and recalculated metrics.
-6. Retain an acceptance record; archive and review before scientific analysis.
+| Repository | Responsibility |
+| --- | --- |
+| [Public dashboard](https://burnament.github.io/public_dashboard/) | Front door, leaderboard presentation, directions and model-site gallery |
+| [Analytics](https://burnament.github.io/analytics/) | Scaling fits, evaluation, uncertainty, score records and exports |
+| Model repositories | Native engines, inputs, adapters, outputs and their own documentation sites |
+| Administration | Shared CI/CD, orchestration, communication and acceptance/quality oversight |
 
-!!! info "Integration stage"
-    The executable action currently normalizes prepared model perimeters. The smoke
-    request uses synthetic squares. Actual engine execution, cloud infrastructure and
-    durable lake publication are not configured services.
+[Request/return coordination](coordination.md) · [Shared contracts](contracts.md) ·
+[Organization transparency feed](transparency/index.md) · [Agent guide](agents.md)
 
-## Existing evidence
+## Operational status
 
-The proposal repository `CU-ESIIL/on_growth_and_form` contains earlier ELMFIRE cases,
-arrival-time rasters and figures. Treat those runs as historical evidence with their
-own provenance. [Read the import status](elmfire-history.md) before reusing them.
+The first execution action normalizes prepared polygons. Native engines, real model
+campaigns and durable object-storage publication still require model-specific setup.
+A passing contract test or logged AI task is not a claim of scientific validity.

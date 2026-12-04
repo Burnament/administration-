@@ -1,5 +1,12 @@
 # Changelog
 
+## Repository roles and agent readiness — 2026-12-04
+
+- Define repository ownership, canonical agent guidance, discovery pointer and append-only public prompt-log conventions.
+- Adopt admin-owned reusable quality checks and Pages delivery while retaining independently managed repository documentation.
+- Link public project communication to `public_dashboard`; keep model/evaluation/operations responsibilities separate.
+- Record validation honestly in prompt logs; no scientific evidence or historical AI use is invented.
+
 ## 0.1.0 — 2026-12-04
 
 - Establish administration as the authority for experiment requests, registry and shared contracts.

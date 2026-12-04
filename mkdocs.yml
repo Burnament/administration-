@@ -1,12 +1,18 @@
 site_name: Burnament administration
-site_description: Tournament direction, shared contracts and verified model returns.
+site_description: CI/CD, orchestration, communication and quality oversight.
+site_url: https://burnament.github.io/administration-/
+repo_url: https://github.com/Burnament/administration-
 nav:
-  - Overview: index.md
+  - Operations: index.md
+  - Quality oversight: quality.md
+  - AI transparency feed: transparency/index.md
   - Coordination: coordination.md
   - Contract ownership: contracts.md
   - Run & metrics contract: contract.md
   - Integration example: examples.md
-  - Historical ELMFIRE runs: elmfire-history.md
+  - Agents: agents.md
+  - Public dashboard: https://burnament.github.io/public_dashboard/
+  - Analytics: https://burnament.github.io/analytics/
 theme:
   name: material
   features:

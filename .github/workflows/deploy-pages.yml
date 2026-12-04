@@ -1,0 +1,52 @@
+name: Shared repository Pages delivery
+on:
+  workflow_call:
+    inputs:
+      role:
+        type: string
+        default: documentation
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest
+      - name: Aggregate public organization evidence
+        if: inputs.role == 'orchestration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/org.py collect --output docs/transparency
+      - name: Verify analytics publications
+        if: inputs.role == 'analytics'
+        run: python -m burnament_analytics.scoring check-site
+      - name: Import public evaluation and transparency snapshots
+        if: inputs.role == 'public-communication'
+        run: python automation/import_public.py --refresh
+      - run: mkdocs build --strict --clean --site-dir dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
+        id: deployment
