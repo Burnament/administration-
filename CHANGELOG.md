@@ -1,6 +1,12 @@
 # Changelog
 
+## 2026-12-05 — Benchmark readiness
+
+- Added an admin-owned benchmark review workflow and sibling-checkout orchestrator, analytics recomputation in shared Pages delivery, and a source-pinned twelve-model input curation inventory with candidate access/rights plans. Local builds do not establish hosted rollout or scientific approval.
+
 ## Shared Pages dependency correction — 2026-12-04
+
+- Confirm fourteen downstream failures share the omitted raster dependency; document fresh/full reruns rather than pinned failed-job retries. Admin correction is now published and green; downstream verification is tracked separately.
 
 - Reuse the quality-check dependency selector during Pages builds so optional importer tests receive their required raster dependency.
 - Diagnose the published analytics/ELMFIRE failures from Actions job logs; retain all tests rather than skipping the failing imports.

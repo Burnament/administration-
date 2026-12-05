@@ -1,0 +1,52 @@
+name: Build benchmark review bundle
+on:
+  workflow_dispatch:
+    inputs:
+      analytics_commit:
+        description: Reviewed full analytics commit SHA
+        required: true
+      dashboard_commit:
+        description: Reviewed full dashboard commit SHA
+        required: true
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate pinned source identities
+        env:
+          ANALYTICS_COMMIT: ${{ inputs.analytics_commit }}
+          DASHBOARD_COMMIT: ${{ inputs.dashboard_commit }}
+        run: |
+          [[ "$ANALYTICS_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DASHBOARD_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v7
+        with:
+          path: administration-
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Burnament/analytics
+          ref: ${{ inputs.analytics_commit }}
+          path: analytics
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Burnament/public_dashboard
+          ref: ${{ inputs.dashboard_commit }}
+          path: public_dashboard
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install './analytics[dev,elmfire]'
+      - name: Test analytics and presentation
+        run: |
+          (cd analytics && pytest)
+          (cd public_dashboard && PYTHONPATH=src pytest)
+      - run: python administration-/automation/benchmark.py --root . --output benchmark-artifacts --build-sites
+      - uses: actions/upload-artifact@v6
+        with:
+          name: benchmark-review-${{ github.run_id }}
+          path: benchmark-artifacts

@@ -68,4 +68,29 @@ inventory is descriptive and does not register or authorize workers. Scores and 
 summaries are derived evidence; neither automatically approves a scientific claim.
 
 
+## Recovering a shared Pages failure
+
+The 2026-12-04 rollout failed at test collection in fourteen downstream Pages builds:
+the deployment workflow installed `.[dev]` but the inherited raster-importer tests
+also require `elmfire` dependencies. Their separate quality-check workflows passed
+because those already selected the declared extras correctly. Commit `c08e684`
+corrects Pages to use the same dependency selector. Tests remain enabled.
+
+After a shared workflow correction:
+
+1. Confirm the correction is on admin `main` and its own checks/deployment pass.
+2. Start a fresh downstream **Repository documentation delivery** run on `main`,
+   or use **Re-run all jobs** on its previous run. Verify analytics first.
+3. Repeat for the other affected repositories and check the complete build/deploy
+   result, rather than assuming a successful local test means a successful rollout.
+
+Do **not** choose only **Re-run failed jobs** for this recovery. GitHub reuses the
+original reusable-workflow commit for failed-job/specific-job retries; a full rerun
+resolves the referenced branch again. See [GitHub's rerun behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#behavior-of-reusable-workflows-when-re-running-jobs).
+
+Earlier failed runs remain in history after recovery. Distinguish old failures from
+the latest run and its resolved workflow version; do not delete evidence or weaken
+checks to obtain a green status. A connector reporting the user's repository write
+permission does not guarantee the integration can publish files or start full runs.
+
 Workflow implementation references: [reusable workflow configuration](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations) and [GitHub Pages workflow permissions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

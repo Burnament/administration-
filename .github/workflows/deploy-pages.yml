@@ -34,9 +34,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python automation/org.py collect --output docs/transparency
-      - name: Verify analytics publications
+      - name: Recompute and verify analytics publications from accepted evidence
         if: inputs.role == 'analytics'
-        run: python -m burnament_analytics.scoring check-site
+        run: |
+          python -m burnament_analytics.scoring publish
+          python -m burnament_analytics.scoring check-site
+          python -m burnament_analytics.historical
       - name: Import public evaluation and transparency snapshots
         if: inputs.role == 'public-communication'
         run: python automation/import_public.py --refresh

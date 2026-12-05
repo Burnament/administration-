@@ -60,3 +60,7 @@ The public front door and leaderboard presentation live in
 Administration owns reusable CI/CD, orchestration, communication, acceptance and
 [quality/AI transparency oversight](docs/quality.md). Each model owns its own site.
 See [agent readiness](AGENTS.md) and `config/organization.json` for the repository map.
+
+## Benchmark readiness
+
+See [benchmark orchestration](docs/benchmark.md) for automated review/site builds and [the twelve-model data curation inventory](docs/data-curation.md) for shared and native input requirements.

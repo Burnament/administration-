@@ -3,6 +3,8 @@ site_description: CI/CD, orchestration, communication and quality oversight.
 site_url: https://burnament.github.io/administration-/
 repo_url: https://github.com/Burnament/administration-
 nav:
+  - Data curation: data-curation.md
+  - Benchmark orchestration: benchmark.md
   - Operations: index.md
   - Quality oversight: quality.md
   - AI transparency feed: transparency/index.md
