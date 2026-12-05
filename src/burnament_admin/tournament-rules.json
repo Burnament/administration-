@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "ruleset_id": "burnament-tournament-v1",
+  "status": "proposed",
+  "competitions": [
+    "scaling-half",
+    "scaling-two-thirds",
+    "historical",
+    "efficiency",
+    "largest",
+    "fastest"
+  ],
+  "required_review_scopes": [
+    "software-rights",
+    "data-rights",
+    "native-execution",
+    "scenario-validity",
+    "accounting"
+  ],
+  "unknown_costs": "null",
+  "smoke_rankable": false
+}

@@ -30,6 +30,7 @@ def run(root, output, build_sites=False):
     command(analytics, '-m', 'burnament_analytics.scoring', 'check-site')
     command(analytics, '-m', 'burnament_analytics.historical')
     command(analytics, '-m', 'burnament_analytics.efficiency')
+    command(analytics, '-m', 'burnament_analytics.extremes')
     spec = importlib.util.spec_from_file_location('benchmark_public', public / 'automation/import_public.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -46,6 +47,7 @@ def run(root, output, build_sites=False):
     module.render_scores(scores, info, public / 'docs')
     module.import_historical(public, local=analytics / 'docs/scores/historical.json')
     module.import_efficiency(public, local=analytics / 'docs/scores/efficiency.json')
+    module.import_extremes(public, local=analytics / 'docs/scores/extremes.json')
     if build_sites:
         for repo in (analytics, public):
             command(repo, '-m', 'mkdocs', 'build', '--strict', '--site-dir', str(output / repo.name))
@@ -58,6 +60,7 @@ def run(root, output, build_sites=False):
                     scaling_sha256=hashlib.sha256((analytics / 'docs/scores/report.json').read_bytes()).hexdigest(),
                     historical_sha256=hashlib.sha256((analytics / 'docs/scores/historical.json').read_bytes()).hexdigest(),
                     efficiency_sha256=hashlib.sha256((analytics / 'docs/scores/efficiency.json').read_bytes()).hexdigest(),
+                    extremes_sha256=hashlib.sha256((analytics / 'docs/scores/extremes.json').read_bytes()).hexdigest(),
                     deployed=False)
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return manifest

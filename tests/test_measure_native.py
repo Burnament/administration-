@@ -61,3 +61,11 @@ def test_cli(fixture,capsys):
     case,root=fixture;p=root/'case.json';p.write_text(json.dumps(case))
     assert m.main(['--case',str(p),'--engine-root',str(root),'--output',str(root/'cli')])==0
     assert json.loads(capsys.readouterr().out)['status']=='completed'
+
+
+def test_wrapped_native_executables_are_hashed_and_bounded(fixture):
+    case,root=fixture;case['native_executables']=['data.txt']
+    report=m.measure(case,root,root/'wrapped')
+    assert report['native_executables']==[dict(path='data.txt',sha256=m.sha(root/'data.txt'))]
+    case['native_executables']=['../outside']
+    with pytest.raises(ValueError,match='executable escapes'):m.measure(case,root,root/'unsafe')

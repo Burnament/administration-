@@ -36,6 +36,11 @@ def measure(case,engine_root,output, *, timeout=300):
     if actual!=case['engine_commit']:raise ValueError('Engine checkout differs from pinned case')
     patch=subprocess.run(['git','diff','--binary','HEAD','--'],cwd=engine_root,capture_output=True,text=True,check=True).stdout
     dirty=bool(subprocess.run(['git','status','--porcelain'],cwd=engine_root,capture_output=True,text=True,check=True).stdout)
+    native_executables=[]
+    for relative in case.get('native_executables',[]):
+        path=(engine_root/relative).resolve()
+        if not path.is_relative_to(engine_root) or not path.is_file():raise ValueError('Native executable escapes engine root or is missing')
+        native_executables.append(dict(path=relative,sha256=sha(path)))
     data=[];seen=set()
     for dataset in case['datasets']:
         key=dataset['dataset_id'],dataset['version']
@@ -92,7 +97,7 @@ def measure(case,engine_root,output, *, timeout=300):
     report=dict(schema_version='1.0.0',model_id=case['model_id'],scenario_id=case['scenario_id'],purpose=case['purpose'],
         timestamp=datetime.now(timezone.utc).isoformat(),engine_commit=actual,engine_dirty=dirty,
         engine_patch_sha256=hashlib.sha256(patch.encode()).hexdigest() if patch else None,executable_sha256=sha(executable),
-        argv=case['argv'],environment=case.get('environment',{}),status='completed' if successful else 'failed',exit_code=child.returncode,
+        argv=case['argv'],native_executables=native_executables,environment=case.get('environment',{}),status='completed' if successful else 'failed',exit_code=child.returncode,
         timed_out=timed_out,missing_outputs=missing,accounting=accounting,
         measurement_implementation_sha256=sha(__file__),case_sha256=hashlib.sha256(json.dumps(case,sort_keys=True).encode()).hexdigest(),
         scientific_accuracy_validated=False,eligible_for_benchmark=False)

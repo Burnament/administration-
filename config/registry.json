@@ -1,4 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "model_repositories": ["Burnament/elmfire"]
+  "model_repositories": [
+    "Burnament/elmfire",
+    "Burnament/farsite",
+    "Burnament/flammap-mtt",
+    "Burnament/wise",
+    "Burnament/spark",
+    "Burnament/phoenix-rapidfire",
+    "Burnament/cell2fire",
+    "Burnament/wrf-sfire",
+    "Burnament/cawfe",
+    "Burnament/quic-fire",
+    "Burnament/firetec",
+    "Burnament/wfds"
+  ]
 }

@@ -15,7 +15,7 @@ python automation/benchmark.py --root .. --output /tmp/benchmark-review-001 --bu
 ```
 
 Choose a new output directory. This recomputes analytics publications, evaluates
-historical references, imports both authoritative exports into the dashboard,
+historical references, imports the authoritative scaling, historical, efficiency and stress-test exports into the dashboard,
 builds the two sites and records source commits, dirty flags and export hashes.
 Generated publications in the working checkouts are refreshed; no observations
 are downloaded and no engine is dispatched. Dirty working trees are explicitly
@@ -39,3 +39,7 @@ Upstream fetch failure leaves a visibly cached dashboard snapshot.
 No model rankings are created from the draft empty inventories. Real benchmarking
 requires curated observations, accepted engine runs, reviewed information cutoffs,
 locked campaigns and an independent test split. See the [data inventory](data-curation.md).
+
+## Expanded boards and rules
+
+The review pipeline now also runs `burnament_analytics.efficiency` and `burnament_analytics.extremes`, imports their provenance-bearing exports, and collects native readiness metadata when sibling profiles are present. Analytics Pages can collect public model profiles/receipts pinned to source commits. Smoke metadata remains unranked. [Goals](benchmark-goals.md), [progress](project-progress.md), [rules](tournament-rules.md) and [rights research](licenses.md) explain the broader project and launch conditions.

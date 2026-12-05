@@ -40,3 +40,29 @@
 ## 2026-12-05 — Data commons and model starter
 
 - Registered data_supply as the data commons, directed ongoing requirements there, and provided reusable pinned-normalization worker and container smoke definitions for the model template. Native simulation and hosted rollout are not asserted.
+
+## 2026-12-05 — Native accounting rules
+
+Added measured native execution, source-pinned public/local readiness collection, four-export benchmark orchestration, proposed rule policy and fail-closed intake, scoped manifest-bound review checks, full offline-copy synchronization and shared CI drift checks. Five native/component smoke checks completed; WISE platform and deferred licensed engines remain flagged. No hosted rollout, approved license or accepted scientific cohort is asserted.
+
+## 2026-12-05 — License benchmark research
+
+Added twelve-model rights register with exact inspected revision/license fingerprints, separate execution/distribution/hosting/publication questions, procurement scope and seven primary-opinion case briefs plus statutes. Corrected the current ELMFIRE license description. US/Colorado planning focus, no citator certification, legal clearance or vendor contact.
+
+## 2026-12-05 — Benchmark goals progress
+
+Added community benchmark goals with separate rewards, participation steps and all repository links; added a dated implementation/launch-gap record and updated the front door, README and orchestration guide. Model repositories link to the goals and retain the full detailed rulebook separately.
+
+## 2026-12-05 — Organization architecture
+
+- Added the cross-repository architecture and diagram, including validated inputs, parallel model tracks, standardized intake, analytics judging and dashboard publication.
+- Documented future external-model registration and source-pinned federated contributor credit, with admin oversight and explicit implementation boundaries.
+- Updated navigation/front-door links and corrected coordination ownership to keep scientific judging in analytics.
+
+## 2026-12-05 — Organization cleanup
+
+Matched all 17 organization repositories to the role registry; applied scoped workflow/role cleanup, native-cache context exclusions, unused site-payload exclusions and ownership/status documentation corrections. Preserved source history, contract snapshots, offline rules and scientific artifacts. Model workers now delegate centrally; data supply no longer has a model executor. PR/manual CI and main Pages divide quality work; hosted rollout remains pending.
+
+## 2026-12-05 — Native search orchestration
+
+Added bounded shared-input preparation, local native-search orchestration, standard geometry probe export and an optimization guide. The final ledger records 97 native executions (93 completed, four failed) and 72 geometry-checked diagnostic exports. Native CPU sum was 491.209002 seconds, excluding preparation/build/network/training. Historical and official efficiency admission remain incomplete.

@@ -9,7 +9,7 @@ Audit date: 2026-12-05. All twelve model repositories were inspected: their mode
 guides, onboarding, data policies and source/adapter file inventories. The
 [machine-readable inventory](data/model-input-inventory.json) records exact source
 commits, guide hashes, dirty status, documented inputs and curation groups.
-`config/data-requirements.json` is the editable planning map; regenerate the snapshot
+`config/data-requirements.json` preserves the audit planning map; ongoing requirements belong to the data commons. Reproduce this dated audit snapshot
 with `python automation/inventory_model_data.py --root ..`.
 
 All twelve currently contain contract tooling and synthetic fixtures, with no native

@@ -1,0 +1,9 @@
+
+# Local engine caches and generated review artifacts are never build inputs.
+.local
+.playwright-mcp
+.pytest_cache
+.coverage
+htmlcov
+dist
+build

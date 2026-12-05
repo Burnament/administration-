@@ -28,12 +28,18 @@ jobs:
           persist-credentials: false
       - name: Install the same test dependencies as shared quality checks
         run: python .burnament-control/automation/repository_check.py --root . --install-only
+      - run: python .burnament-control/automation/org.py validate --root .
       - run: pytest
       - name: Aggregate public organization evidence
         if: inputs.role == 'orchestration'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python automation/org.py collect --output docs/transparency
+      - name: Collect pinned public native readiness metadata
+        if: inputs.role == 'analytics'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .burnament-control/automation/collect_native.py --online --output evidence/native-readiness.json
       - name: Recompute and verify analytics publications from accepted evidence
         if: inputs.role == 'analytics'
         run: |
@@ -41,6 +47,7 @@ jobs:
           python -m burnament_analytics.scoring check-site
           python -m burnament_analytics.historical
           python -m burnament_analytics.efficiency
+          python -m burnament_analytics.extremes
       - name: Import public evaluation and transparency snapshots
         if: inputs.role == 'public-communication'
         run: python automation/import_public.py --refresh

@@ -3,9 +3,17 @@ site_description: CI/CD, orchestration, communication and quality oversight.
 site_url: https://burnament.github.io/administration-/
 repo_url: https://github.com/Burnament/administration-
 nav:
+  - Benchmark goals: benchmark-goals.md
+  - Architecture: architecture.md
+  - Project progress: project-progress.md
+  - Tournament rules: tournament-rules.md
+  - Software rights: licenses.md
+  - Benchmark case law: legal/case-law.md
   - Data curation: data-curation.md
   - Benchmark orchestration: benchmark.md
   - Operations: index.md
+  - Model optimization: optimization.md
+  - Maintenance: maintenance.md
   - Quality oversight: quality.md
   - AI transparency feed: transparency/index.md
   - Coordination: coordination.md
@@ -33,3 +41,9 @@ extra_css:
   - stylesheets/extra.css
 plugins:
   - search
+
+# Keep inherited concept/brand artwork in Git history, out of current site payloads.
+exclude_docs: |
+  assets/hero.jpg
+  assets/esiil_content/
+  assets/README.md

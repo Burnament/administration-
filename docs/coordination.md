@@ -4,8 +4,11 @@
 
 | Repository | Responsibility |
 | --- | --- |
-| `Burnament/administration-` | Model registry, experiment direction, canonical contracts, dispatch, intake and eventual combined analysis |
-| `Burnament/elmfire` and future model repositories | Engine installation, inputs, model adapters, runs, polygon outputs, QA and model-specific website |
+| `Burnament/administration-` | Model registry, experiment direction, canonical contracts, dispatch, intake and oversight; analytics owns judging and comparisons |
+| All registered model repositories | Engine installation, inputs, model adapters, runs, polygon outputs, QA and model-specific website |
+| `Burnament/data_supply` | Common data catalog, streaming access, source validation and receipts |
+| `Burnament/analytics` | Board-specific scientific judging, comparisons and score exports |
+| `Burnament/public_dashboard` | Public presentation of source-owned scores and context |
 | `CU-ESIIL/on_growth_and_form` | Historical proposal and exploratory runs; reference source rather than a runtime dependency |
 
 No submodules or sibling paths are required in deployed workflows. Contracts move through
@@ -80,3 +83,5 @@ return artifact. It does not implement simulation or durable result storage. Pub
 reviewed administration definitions before adopting those callers downstream; pin
 reviewed shared-workflow and data-commons commits for campaigns. Local validation
 does not establish hosted execution or scientific approval.
+
+The [organization architecture](architecture.md) places this transport in the complete flow and describes proposed external registration and federated contributor tracking. Those future services are not part of the current dispatch implementation.

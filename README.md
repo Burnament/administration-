@@ -66,3 +66,9 @@ See [agent readiness](AGENTS.md) and `config/organization.json` for the reposito
 See [benchmark orchestration](docs/benchmark.md) for automated review/site builds and [the twelve-model data curation inventory](docs/data-curation.md) for shared and native input requirements.
 
 Shared input discovery and bounded source reads now belong to [data_supply](https://github.com/Burnament/data_supply). The model template adopts admin-owned quality, Pages, worker and container definitions; see [coordination](docs/coordination.md) for rollout order.
+
+## Goals, rules and current work
+
+[Benchmark goals](docs/benchmark-goals.md) introduces the open arena and what each competition rewards. [Project progress](docs/project-progress.md) records implemented data streams, template/agent readiness, native checks, analytics and dashboard automation, with explicit launch gaps. [Official rules](docs/tournament-rules.md) and the [license/case-law dossier](docs/licenses.md) contain the detailed eligibility and rights-review context.
+
+[Organization architecture](docs/architecture.md) explains validated shared inputs, parallel model tracks, standardized submissions, judging/publication, and the proposed future registration and federated contributor flow.

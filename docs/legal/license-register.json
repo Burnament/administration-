@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "research_date": "2026-12-05",
+  "legal_review": "pending",
+  "models": [
+    {
+      "model_id": "elmfire",
+      "repository": "lautenberger/elmfire",
+      "commit": "f4927b7ce68cb74eb0eb117085cc920782c8644e",
+      "license_path": "LICENSE.md",
+      "sha256": "55032df426cd4157e55c37ac34c9efb31fd6412e869a2e1f55e84f1a87e19dd6",
+      "source_url": "https://github.com/lautenberger/elmfire/blob/f4927b7ce68cb74eb0eb117085cc920782c8644e/LICENSE.md",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "cell2fire",
+      "repository": "cell2fire/Cell2Fire",
+      "commit": "b860bcc57757172d20371dd4cca93f0ad8a6c598",
+      "license_path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_url": "https://github.com/cell2fire/Cell2Fire/blob/b860bcc57757172d20371dd4cca93f0ad8a6c598/LICENSE",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "farsite",
+      "repository": "mbedward/farsite",
+      "commit": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+      "license_path": "LICENSE",
+      "sha256": "10b8a081d75c336ce55e9ce9c4ab57ca09ff3f0eee335ee52bfbcf9c5856ac59",
+      "source_url": "https://github.com/mbedward/farsite/blob/4537d60ab013fa91d0b49d8efb385ffb1b3ddd13/LICENSE",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "wfds",
+      "repository": "firemodels/fds",
+      "commit": "8e4c2c4a479a37f42f6e1142ea6580f0eb64ac1b",
+      "license_path": "LICENSE.md",
+      "sha256": "38c542304b97afc4171a9b67866499eaf222509cab45c095ea69bf88d57755b7",
+      "source_url": "https://github.com/firemodels/fds/blob/8e4c2c4a479a37f42f6e1142ea6580f0eb64ac1b/LICENSE.md",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "wise",
+      "repository": "WISE-Developers/WISE_Application",
+      "commit": "9612e2bc29c7c78080d5a30c79894480156ce0cd",
+      "license_path": "LICENSE",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+      "source_url": "https://github.com/WISE-Developers/WISE_Application/blob/9612e2bc29c7c78080d5a30c79894480156ce0cd/LICENSE",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "wrf-sfire",
+      "repository": "openwfm/WRF-SFIRE",
+      "commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+      "license_path": "LICENSE.txt",
+      "sha256": "b30611d35ad1922bc741e86d21e1a897234c1a9c9e2af28076e021f565dfbec6",
+      "source_url": "https://github.com/openwfm/WRF-SFIRE/blob/9801186f3ef8a500ec106aecfdcb051c4d1e38db/LICENSE.txt",
+      "review_status": "pending",
+      "benchmark_permission": "not-adjudicated",
+      "redistribution_permission": "not-adjudicated"
+    },
+    {
+      "model_id": "flammap-mtt",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    },
+    {
+      "model_id": "spark",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    },
+    {
+      "model_id": "phoenix-rapidfire",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    },
+    {
+      "model_id": "cawfe",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    },
+    {
+      "model_id": "quic-fire",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    },
+    {
+      "model_id": "firetec",
+      "commit": null,
+      "license_path": null,
+      "sha256": null,
+      "review_status": "pending",
+      "benchmark_permission": "unknown",
+      "redistribution_permission": "unknown"
+    }
+  ]
+}

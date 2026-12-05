@@ -1,5 +1,11 @@
 """Stage sanitized native readiness/resource metadata; never admit smoke runs as scores."""
 import argparse
+import base64
+import os
+from tempfile import TemporaryDirectory
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+from urllib.parse import quote
 import hashlib
 import json
 from pathlib import Path
@@ -40,9 +46,44 @@ def collect(root,registry):
                 interpretation='Different smoke scenarios/hardware; counts are declared inventories, not complete parameters. No native smoke ranking or benchmark acceptance.')
 
 
+def github_json(path):
+    headers={'Accept':'application/vnd.github+json','User-Agent':'Burnament-native-readiness'}
+    token=os.environ.get('GH_TOKEN')
+    if token:headers['Authorization']='Bearer '+token
+    with urlopen(Request('https://api.github.com/'+path,headers=headers),timeout=20) as response:
+        raw=response.read(3000001)
+    if len(raw)>3000000:raise ValueError('GitHub metadata exceeds byte cap')
+    return json.loads(raw)
+
+
+def collect_online(registry):
+    pins={};errors={}
+    with TemporaryDirectory() as temp:
+        for model in registry['repositories']:
+            if model['role']!='model':continue
+            repo=model['repository'];name=model['name']
+            try:
+                commit=github_json('repos/'+repo+'/commits/HEAD')['sha']
+                if len(commit)!=40 or any(c not in '0123456789abcdef' for c in commit):raise ValueError('Invalid source commit')
+                pins[name]=commit
+                for relative in ['config/native.json','evidence/native-smoke.json']:
+                    try:content=github_json('repos/'+repo+'/contents/'+relative+'?ref='+quote(commit,safe=''))
+                    except HTTPError as exc:
+                        if exc.code==404:continue
+                        raise
+                    if content.get('encoding')!='base64':raise ValueError('Unexpected GitHub file encoding')
+                    raw=base64.b64decode(content['content']);json.loads(raw)
+                    target=Path(temp)/name/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+            except (OSError,ValueError,KeyError,TypeError) as exc:errors[name]=type(exc).__name__
+        report=collect(temp,registry)
+    report.update(source='github-source-pinned-native-readiness',source_commits=pins,collection_errors=errors)
+    return report
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--online',action='store_true')
     a=p.parse_args();registry=json.loads((Path(__file__).resolve().parents[1]/'config/organization.json').read_text())
-    report=collect(a.root,registry);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n')
+    report=collect_online(registry) if a.online else collect(a.root,registry); a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2)+'\n')
     print('Collected metadata for',len(report['models']),'models; smoke evidence stays unranked')

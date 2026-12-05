@@ -9,3 +9,6 @@ dist/
 build/
 inbox/
 .env
+
+# Local native caches and exploration inputs
+.local/

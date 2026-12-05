@@ -103,5 +103,6 @@ def test_shared_install_only_selects_existing_extras(tmp_path, monkeypatch, with
     import sys
     monkeypatch.setattr(sys, 'argv', ['check', '--root', str(tmp_path), '--install-only'])
     checker.main()
-    assert len(calls) == 1
+    assert len(calls) == 2
+    assert calls[1][1].endswith('check_rules_reference.py')
     assert calls[0][-1] == ('.[dev,elmfire]' if with_raster else '.[dev]')

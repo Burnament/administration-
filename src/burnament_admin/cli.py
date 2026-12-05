@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 from firebench.exchange import validate_request, verify_return
+from .rules import validate_tournament
 
 
 def check_request(request, registry):
@@ -32,6 +33,9 @@ def accept(request, bundle, destination, transport):
                 or manifest['container_image'].endswith('0' * 64)
                 or any(i['sha256'] == '0' * 64 for i in manifest['inputs'])):
             raise ValueError('Placeholder provenance is not eligible for tournament intake')
+    rules_acceptance = None
+    if request['purpose'] == 'tournament':
+        rules_acceptance = validate_tournament(manifest, json.loads((Path(bundle) / 'review.json').read_text()))
     destination = Path(destination)
     if destination.exists():
         raise FileExistsError('Refusing to overwrite an accepted return')
@@ -40,6 +44,7 @@ def accept(request, bundle, destination, transport):
                   'purpose': request['purpose'], 'eligible_for_analysis': request['purpose'] == 'tournament',
                   'transport': transport, 'request_sha256': receipt['request_sha256'],
                   'metrics_path': 'metrics.csv', 'receipt_path': 'receipt.json'}
+    if rules_acceptance is not None: acceptance['tournament_rules'] = rules_acceptance
     (destination / 'acceptance.json').write_text(json.dumps(acceptance, indent=2) + '\n')
     return acceptance
 

@@ -14,6 +14,7 @@ def main():
     selected = [x for x in ['dev', 'elmfire'] if x in extras]
     package = '.[' + ','.join(selected) + ']' if selected else '.'
     subprocess.run([sys.executable, '-m', 'pip', 'install', '-e', package], cwd=root, check=True)
+    subprocess.run([sys.executable, str(Path(__file__).with_name('check_rules_reference.py')), '--root', str(root)], check=True)
     if args.install_only:
         return
     for command in [[sys.executable, str(Path(__file__).with_name('org.py')), 'validate', '--root', str(root)],
