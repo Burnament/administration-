@@ -65,3 +65,18 @@ queueing, failure registry and lake publication are follow-up integrations.
 Transport uses the documented [workflow dispatch](https://cli.github.com/manual/gh_workflow_run),
 [run listing](https://cli.github.com/manual/gh_run_list) and
 [artifact download](https://cli.github.com/manual/gh_run_download) commands.
+
+## Shared inputs and model starter workflows
+
+The [data commons](https://burnament.github.io/data_supply/) owns shared source
+registrations, the twelve-model data requirements, bounded streaming and subset
+receipts. Models own native input conversion; the commons does not dispatch engines
+or accept predictions. Register only real model repositories as workers.
+
+New template callers also delegate to admin-owned `model-worker.yml` and
+`model-container.yml`, alongside quality and Pages definitions. The shared worker
+retains the existing pinned `normalize` request, correlation validation and expiring
+return artifact. It does not implement simulation or durable result storage. Publish
+reviewed administration definitions before adopting those callers downstream; pin
+reviewed shared-workflow and data-commons commits for campaigns. Local validation
+does not establish hosted execution or scientific approval.

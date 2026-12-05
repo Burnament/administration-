@@ -1,5 +1,10 @@
 # Model data curation inventory
 
+The canonical requirements and data access catalog now live in the
+[data commons](https://burnament.github.io/data_supply/requirements/). This page
+retains the original dated audit and source inventory; update ongoing source and
+streaming requirements in `Burnament/data_supply`.
+
 Audit date: 2026-12-05. All twelve model repositories were inspected: their model
 guides, onboarding, data policies and source/adapter file inventories. The
 [machine-readable inventory](data/model-input-inventory.json) records exact source

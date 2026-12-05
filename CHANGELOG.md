@@ -36,3 +36,7 @@
   and required worker/token setup. No remote workflow dispatched or repository pushed.
 - Local verification: 56 administration/shared-tool tests with mocked GitHub transport,
   independent metric recalculation and rejection paths; no live cross-repository dispatch.
+
+## 2026-12-05 — Data commons and model starter
+
+- Registered data_supply as the data commons, directed ongoing requirements there, and provided reusable pinned-normalization worker and container smoke definitions for the model template. Native simulation and hosted rollout are not asserted.

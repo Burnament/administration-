@@ -1,0 +1,15 @@
+name: Shared model container smoke check
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build -f containers/model/Dockerfile -t burnament-model:test .
+      - run: docker run --rm burnament-model:test

@@ -40,6 +40,7 @@ jobs:
           python -m burnament_analytics.scoring publish
           python -m burnament_analytics.scoring check-site
           python -m burnament_analytics.historical
+          python -m burnament_analytics.efficiency
       - name: Import public evaluation and transparency snapshots
         if: inputs.role == 'public-communication'
         run: python automation/import_public.py --refresh

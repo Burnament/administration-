@@ -64,3 +64,5 @@ See [agent readiness](AGENTS.md) and `config/organization.json` for the reposito
 ## Benchmark readiness
 
 See [benchmark orchestration](docs/benchmark.md) for automated review/site builds and [the twelve-model data curation inventory](docs/data-curation.md) for shared and native input requirements.
+
+Shared input discovery and bounded source reads now belong to [data_supply](https://github.com/Burnament/data_supply). The model template adopts admin-owned quality, Pages, worker and container definitions; see [coordination](docs/coordination.md) for rollout order.

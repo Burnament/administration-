@@ -18,12 +18,18 @@ def run(root, output, build_sites=False):
         if not (repo / 'pyproject.toml').is_file():
             raise ValueError(f'Missing checkout: {repo.name}')
     output.mkdir(parents=True)
+    registry=json.loads((Path(__file__).resolve().parents[1]/'config/organization.json').read_text())
+    model_names=[r['name'] for r in registry['repositories'] if r['role']=='model']
+    if all((root/name/'config/native.json').is_file() for name in model_names):
+        subprocess.run([sys.executable,str(Path(__file__).with_name('collect_native.py')),'--root',str(root),
+                        '--output',str(analytics/'evidence/native-readiness.json')],check=True)
     def command(repo, *args):
         env = dict(os.environ, PYTHONPATH=str(repo / 'src'))
         subprocess.run([sys.executable, *args], cwd=repo, env=env, check=True)
     command(analytics, '-m', 'burnament_analytics.scoring', 'publish')
     command(analytics, '-m', 'burnament_analytics.scoring', 'check-site')
     command(analytics, '-m', 'burnament_analytics.historical')
+    command(analytics, '-m', 'burnament_analytics.efficiency')
     spec = importlib.util.spec_from_file_location('benchmark_public', public / 'automation/import_public.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -39,6 +45,7 @@ def run(root, output, build_sites=False):
     provenance_path.write_text(json.dumps(provenance, indent=2) + '\n')
     module.render_scores(scores, info, public / 'docs')
     module.import_historical(public, local=analytics / 'docs/scores/historical.json')
+    module.import_efficiency(public, local=analytics / 'docs/scores/efficiency.json')
     if build_sites:
         for repo in (analytics, public):
             command(repo, '-m', 'mkdocs', 'build', '--strict', '--site-dir', str(output / repo.name))
@@ -50,6 +57,7 @@ def run(root, output, build_sites=False):
     manifest = dict(schema_version='1.0.0', source_state='local-preview', repositories=repos,
                     scaling_sha256=hashlib.sha256((analytics / 'docs/scores/report.json').read_bytes()).hexdigest(),
                     historical_sha256=hashlib.sha256((analytics / 'docs/scores/historical.json').read_bytes()).hexdigest(),
+                    efficiency_sha256=hashlib.sha256((analytics / 'docs/scores/efficiency.json').read_bytes()).hexdigest(),
                     deployed=False)
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return manifest
