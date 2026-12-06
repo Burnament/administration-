@@ -9,6 +9,7 @@ communication, shared contracts and quality oversight across Burnament repositor
 [Benchmark goals](benchmark-goals.md){ .md-button }
 [Architecture](architecture.md){ .md-button }
 [Project progress](project-progress.md){ .md-button }
+[Model status](model-status.md){ .md-button }
 [Official rules](tournament-rules.md){ .md-button }
 
 ## Repository responsibilities

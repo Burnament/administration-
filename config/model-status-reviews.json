@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "assessment_date": "2026-12-06",
+  "models": {
+    "elmfire": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Review AGPL plus Commons Clause for the intended institutional/sponsored use.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "farsite": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Execute the staged60-day case on an authorized JS2 runner; registration/storage/source publishing remain pending.",
+        "Historical development inputs staged; initialized hindcast completion, units/time alignment and held-out cohort remain unreviewed.",
+        "Approve exact public-fork/dependency/data rights and scenario validity.",
+        "Complete effective parameter/default/fuel-coefficient and full resource inventory.",
+        "Ratify common campaign, pin source versions and archive native/standardized artifacts durably."
+      ]
+    },
+    "flammap-mtt": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved distribution, installer terms and supported platform setup.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "wise": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Native x86_64 replay; local ARM emulation failed.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "spark": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "phoenix-rapidfire": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "cell2fire": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Verified CRS and ignition footprint satisfying the benchmark cap.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "wrf-sfire": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Valid initial burned snapshot for fastest-fire benchmark; historical adapter.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "cawfe": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "quic-fire": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "firetec": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    },
+    "wfds": {
+      "data": {
+        "status": "pending"
+      },
+      "rights": {
+        "status": "pending"
+      },
+      "benchmarks": {
+        "status": "pending"
+      },
+      "missing": [
+        "Complete wildfire spread adapter; current evidence is a heat-transfer component only.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ]
+    }
+  }
+}

@@ -12,6 +12,8 @@ administration- / reviewed request + pinned worker commit
     → durable data lake and reviewed cross-model analysis (not yet configured)
 ```
 
+[Model status table](docs/model-status.md) · [Automatically refreshed status site](https://burnament.github.io/administration-/model-status/)
+
 ## Local checks
 
 ```sh

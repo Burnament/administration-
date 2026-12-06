@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T15:49:03.626724+00:00",
+  "source": "local checkout preview",
+  "models": [
+    {
+      "model_id": "elmfire",
+      "repository": "Burnament/elmfire",
+      "source_commit": "ec0d8d00472fdc13a62f08c235f24793323e3ff5",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "d1644c130b09ff6d46a67dfe708908e7cc1ba92d97234792ae73ea93ad3cf6f8",
+        "evidence/native-smoke.json": "4c1e889b4209256aa4fd8f4dd206ff1f254ee2462c0dce8bb30d76d75b1d48a4",
+        "evidence/optimization-summary.json": "77f5d8e8ddb40870eaac19bc7cab688d5213a492d7c3b2ef40baaecdedc02d5c"
+      },
+      "native": "native-smoke-verified",
+      "scope": "adapted idealized 64\u00d764 constant-fuel smoke",
+      "smoke": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:29.146808+00:00",
+        "engine_commit": "f4927b7ce68cb74eb0eb117085cc920782c8644e"
+      },
+      "exploratory": true,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Review AGPL plus Commons Clause for the intended institutional/sponsored use.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "partial: spread smoke"
+    },
+    {
+      "model_id": "farsite",
+      "repository": "Burnament/farsite",
+      "source_commit": "6c5831972740554d0ea1aa251a0a875a86b0d016",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "d7eaebd7e338e5b46954fad5bdb1b8b977b320120a8f8274d1af77a56faef13f",
+        "evidence/native-smoke.json": "614d1010adb9cacaf25362795f8ef6ef19112c789a25847bce58dc7d4f97c05b",
+        "evidence/optimization-summary.json": "613883be0fe453e0e142f875bb2ce5e95a1520262cd8df2cea1beaf50c17c3d2"
+      },
+      "native": "native-smoke-verified",
+      "scope": "Pinned public fork; 24-hour constant-fuel review cohort and native Linux container verified; two-day initialized development hindcast completed but clipped.",
+      "smoke": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:22.458489+00:00",
+        "engine_commit": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13"
+      },
+      "exploratory": true,
+      "ci": null,
+      "dirty": true,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Execute the staged60-day case on an authorized JS2 runner; registration/storage/source publishing remain pending.",
+        "Historical development inputs staged; initialized hindcast completion, units/time alignment and held-out cohort remain unreviewed.",
+        "Approve exact public-fork/dependency/data rights and scenario validity.",
+        "Complete effective parameter/default/fuel-coefficient and full resource inventory.",
+        "Ratify common campaign, pin source versions and archive native/standardized artifacts durably."
+      ],
+      "ready": false,
+      "state": "partial: spread smoke"
+    },
+    {
+      "model_id": "flammap-mtt",
+      "repository": "Burnament/flammap-mtt",
+      "source_commit": "46211c65aacc61671ed3cc6ac058c61067019a04",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "cc70640d79e252e52e40be4cd4a083be12873bd81cc53ddfec9b9bcc746cd351"
+      },
+      "native": "build-or-platform-setup-needed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved distribution, installer terms and supported platform setup.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "setup / not assessed"
+    },
+    {
+      "model_id": "wise",
+      "repository": "Burnament/wise",
+      "source_commit": "d4dfd8314418fddca7319adece3bc3d568a34087",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "edde1224a73004d3d5f95e4e3e5e38aa9742db5b49a9c2f88d20af0dd0d1fcfa"
+      },
+      "native": "blocked-platform-emulation",
+      "scope": "Public 1.0.6-beta.6 amd64 package installed; CPU topology reports zero cores under local ARM emulation and adapted offline demo segfaults. Native x86_64 replay required.",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Native x86_64 replay; local ARM emulation failed.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "blocked: platform"
+    },
+    {
+      "model_id": "spark",
+      "repository": "Burnament/spark",
+      "source_commit": "e992cb5b6e59c940ddd247548c104e5fe814d6b4",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "e2bf94ee87256a732981fb897eb8998aac8c28c7d4c8ac981116b7e2d666c6ca"
+      },
+      "native": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "deferred: engine access"
+    },
+    {
+      "model_id": "phoenix-rapidfire",
+      "repository": "Burnament/phoenix-rapidfire",
+      "source_commit": "db61a99f69f639ae950b435c163920e2484bad58",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "6e7aa660d44eb199cc4b8d3b9b1542a7510e5af8fd0b4ab7b95e35a8789660dc"
+      },
+      "native": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "deferred: engine access"
+    },
+    {
+      "model_id": "cell2fire",
+      "repository": "Burnament/cell2fire",
+      "source_commit": "92eb28df35834b4a27dd14dec2e6d7c436b35bbe",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "57547b76ca2275f662636b296ff9f02d9cdedbd41e902465c0866c7a2764211b",
+        "evidence/native-smoke.json": "e058fe857f5e7c6482f559ecff40137e72debc5f82c9f55b35048c296686ac21",
+        "evidence/optimization-summary.json": "422eb12bc0db2a91e2871c68a6e89f6f1367d454a07170b99d4ab12ef9027b17"
+      },
+      "native": "native-smoke-verified",
+      "scope": "upstream Sub40x40 one-realization smoke",
+      "smoke": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:21.847926+00:00",
+        "engine_commit": "b860bcc57757172d20371dd4cca93f0ad8a6c598"
+      },
+      "exploratory": true,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Verified CRS and ignition footprint satisfying the benchmark cap.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "partial: spread smoke"
+    },
+    {
+      "model_id": "wrf-sfire",
+      "repository": "Burnament/wrf-sfire",
+      "source_commit": "859ec6366f5510e48bcbb3f32a7e80a048d40203",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "968f53b9a411f946b8086b1ef341da23acc27e35b0a292e0515a5df0a27d4ed9",
+        "evidence/native-smoke.json": "b94375db5bd88c392d3e3d4709d19a64e3900eeca0fe7e4fcea390cc718ee2c3",
+        "evidence/optimization-summary.json": "fb35660ba02234b7be42b116b5ee202b6e56fd7e979c739593e99d1dd2152dcf"
+      },
+      "native": "native-smoke-verified",
+      "scope": "Public Linux ARM64 build; adapted upstream hill ifire=1 SFIRE case shortened to 20 simulated seconds",
+      "smoke": {
+        "status": "completed",
+        "timestamp": "2026-12-05T19:33:32.837067+00:00",
+        "engine_commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db"
+      },
+      "exploratory": true,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Valid initial burned snapshot for fastest-fire benchmark; historical adapter.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "partial: spread smoke"
+    },
+    {
+      "model_id": "cawfe",
+      "repository": "Burnament/cawfe",
+      "source_commit": "8f33191ed2efb57a6a478339e8ca090e01c64fae",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "5f93812b909479f89734c302ea922c8aba1a295830d4f6d725c4ddb99edc2511"
+      },
+      "native": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "deferred: engine access"
+    },
+    {
+      "model_id": "quic-fire",
+      "repository": "Burnament/quic-fire",
+      "source_commit": "7260b75d5a8b5cb88d6ca0bde86c43f9e5751d6d",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "973ab06578096680b75ed8ad000495180ead58dc3ed8cf997e8e0d6191325c7f"
+      },
+      "native": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "deferred: engine access"
+    },
+    {
+      "model_id": "firetec",
+      "repository": "Burnament/firetec",
+      "source_commit": "89dcec77c8b1daca81d7d82960b62c865c11086d",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "49acdf060b31f0c15d8a59da6404429a2eb454ea01edb0a51aae8c75273c6ae7"
+      },
+      "native": "deferred-licensed",
+      "scope": "native engine/case not yet configured",
+      "smoke": null,
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Approved engine package and access/procurement deferred at investigator direction.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "deferred: engine access"
+    },
+    {
+      "model_id": "wfds",
+      "repository": "Burnament/wfds",
+      "source_commit": "1cf8464fe2930364f9b9c7ec978348ddf406a1c8",
+      "errors": [],
+      "hashes": {
+        "config/native.json": "054f65a2e3c57004bc239105cf2da705a59d550e52654e2f743e9503946b7a00",
+        "evidence/native-smoke.json": "80e1602680cea013b0deeeafa95fc243ff5899d469f495a9c4c99ef95fa3d4fb"
+      },
+      "native": "native-component-smoke-verified",
+      "scope": "FDS 6.11.2 vegetation-convection component smoke; not a full legacy WFDS spread adapter",
+      "smoke": {
+        "status": "completed",
+        "timestamp": "2026-12-05T16:33:38.568331+00:00",
+        "engine_commit": "8e4c2c4a479a37f42f6e1142ea6580f0eb64ac1b"
+      },
+      "exploratory": false,
+      "ci": null,
+      "dirty": false,
+      "gates": {
+        "data": "pending",
+        "rights": "pending",
+        "benchmarks": "pending"
+      },
+      "missing": [
+        "Complete wildfire spread adapter; current evidence is a heat-transfer component only.",
+        "Aligned historical fuels, weather, ignition and held-out burn sequences.",
+        "Reviewed effective parameter/data inventory and matched benchmark outputs.",
+        "Version-specific engine, dependency and dataset rights review for deployment and publication."
+      ],
+      "ready": false,
+      "state": "partial: component only"
+    }
+  ]
+}

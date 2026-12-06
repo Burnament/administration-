@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-06 — FARSITE review and JS2 long jobs
+
+- Prepared a concrete campaign review packet and an admin-owned external CPU-container workflow patterned after the ESIIL/Imageomics self-hosted runner. Added immutable input staging/verification and native resource measurement for at least 60 simulation days. No runner access, host registration, source publishing, campaign ratification or live JS2 execution was performed.
+
+## 2026-12-06 — Scaling methods proposal
+
+- Documented the requested 1,000-realization floor and square-kilometre endpoint coverage, with a FIRED-bounded large-fire tail and recommendations for stratification, clustered uncertainty, measurement resolution and failed-run accounting. Clearly distinguished the proposal from existing draft scoring enforcement.
+
+## 2026-12-06 — Living model roster
+
+- Added a registry-driven model status table and JSON feed with native execution evidence, CI health, missing parts and source-bound data/rights/benchmark review gates. Admin Pages regenerates the report on its existing schedule and repository update events; new registered models appear without hand-edited rows.
+
+## 2026-12-06 — Organization profile
+
+- Restored the requested flame-and-bracket avatar and made the benchmark for model improvement the lead message in the public organization description and overview.
+
+- Published the GitHub organization overview in the new `.github` profile repository, updated the organization description and uploaded a Burnament avatar. Retained profile and brand sources under `organization/`.
+
 ## 2026-12-05 — Benchmark readiness
 
 - Added an admin-owned benchmark review workflow and sibling-checkout orchestrator, analytics recomputation in shared Pages delivery, and a source-pinned twelve-model input curation inventory with candidate access/rights plans. Local builds do not establish hosted rollout or scientific approval.

@@ -5,7 +5,11 @@ repo_url: https://github.com/Burnament/administration-
 nav:
   - Benchmark goals: benchmark-goals.md
   - Architecture: architecture.md
+  - JS2 external compute: js2-compute.md
+  - FARSITE approval packet: farsite-approval.md
+  - Model status: model-status.md
   - Project progress: project-progress.md
+  - Scaling methods proposal: scaling-methods.md
   - Tournament rules: tournament-rules.md
   - Software rights: licenses.md
   - Benchmark case law: legal/case-law.md

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "farsite-readiness-review-20261206",
+  "status": "proposed-not-ratified",
+  "purpose": "Review actual native candidate evidence and resolve data/rights/accounting gates; not an official cross-model tournament.",
+  "rules_sha256": "d0cc23e79e526d66a25f71a94ec6e2482370d86592c2434dfb9e741d543dc8ef",
+  "model_repository": "Burnament/farsite",
+  "engine_repository": "mbedward/farsite",
+  "engine_commit": "4537d60ab013fa91d0b49d8efb385ffb1b3ddd13",
+  "review_evidence": "https://github.com/Burnament/farsite/tree/main/evidence/competition-20261206",
+  "synthetic_cohort": {
+    "scenario_fuels": [
+      1,
+      4,
+      8
+    ],
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "horizon_s": 86400,
+    "interval_s": 600,
+    "measurement_epsg": 32613,
+    "resolution_m": 30,
+    "domain_area_m2": 3600000000,
+    "initial_polygon_area_m2": 400,
+    "initial_raster_area_m2": 900,
+    "independent_scenario_count": 3,
+    "seed_variants_geometry_identical": true,
+    "attempt_count_with_censored_pilot": 10,
+    "new_full_scaling_proposal_satisfied": false,
+    "interpretation": "Short diagnostic controls only; not substitutes for60-day campaigns."
+  },
+  "historical_development": {
+    "source_native_event_id": "427976",
+    "first_observed_date": "2020-06-01",
+    "last_observed_date": "2020-06-08",
+    "reference_snapshots": 6,
+    "measurement_epsg": 32612,
+    "data_manifest": "Burnament/data_supply:benchmarks/historical/events/fired-427976.json",
+    "eligible": false,
+    "reason": "Daily disaggregation, historical units/cutoff/rights and initial-state assimilation unreviewed; full attempt timed out and two-day prefix clipped.",
+    "native_results": {
+      "full_event_7d": "timeout at240s",
+      "prefix_2d": "completed;boundary-censored;unranked",
+      "diagnostic_mean_iou": 0.13034296725914263,
+      "diagnostic_area_skill_vs_persistence": -13.170801344621815
+    }
+  },
+  "launch_blockers": [
+    "Register an authorized existing JS2 host for Burnament, configure persistent storage and publish reviewed model/control source before dispatch.",
+    "Rules remain proposed; common multi-model campaign and immutable worker/scoring/input pins missing.",
+    "Effective parameters and all resource scopes not reviewed.",
+    "Rights and scenario suitability need attributable human evidence.",
+    "Historical native completion and held-out evaluation not established.",
+    "Durable artifact storage and approved publication paths not configured."
+  ],
+  "required_decisions": [
+    {
+      "scope": "software-rights",
+      "decision": "pending",
+      "reviewer_role": null,
+      "evidence_reference": null,
+      "evidence_sha256": null
+    },
+    {
+      "scope": "data-rights",
+      "decision": "pending",
+      "reviewer_role": null,
+      "evidence_reference": null,
+      "evidence_sha256": null
+    },
+    {
+      "scope": "native-execution",
+      "decision": "pending",
+      "reviewer_role": null,
+      "evidence_reference": null,
+      "evidence_sha256": null
+    },
+    {
+      "scope": "scenario-validity",
+      "decision": "pending",
+      "reviewer_role": null,
+      "evidence_reference": null,
+      "evidence_sha256": null
+    },
+    {
+      "scope": "accounting",
+      "decision": "pending",
+      "reviewer_role": null,
+      "evidence_reference": null,
+      "evidence_sha256": null
+    }
+  ],
+  "ratification": {
+    "decision": "pending",
+    "reviewer": null,
+    "timestamp": null
+  },
+  "dispatch_enabled": false,
+  "long_campaign": {
+    "minimum_simulation_days": 60,
+    "event_id": "429894",
+    "reference_duration_days": 65,
+    "reference_snapshot_count": 61,
+    "horizon_s": 5184000,
+    "domain_area_m2": 8100000000,
+    "input_status": "staged-and-hash-verified-preview",
+    "native_execution_status": "not-run;no-authorized-JS2-runner-configured",
+    "source_plan": "Burnament/farsite:config/long-campaign.json",
+    "worker": ".github/workflows/js2-farsite.yml",
+    "dispatchable": false
+  }
+}

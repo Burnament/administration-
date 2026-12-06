@@ -43,3 +43,7 @@ locked campaigns and an independent test split. See the [data inventory](data-cu
 ## Expanded boards and rules
 
 The review pipeline now also runs `burnament_analytics.efficiency` and `burnament_analytics.extremes`, imports their provenance-bearing exports, and collects native readiness metadata when sibling profiles are present. Analytics Pages can collect public model profiles/receipts pinned to source commits. Smoke metadata remains unranked. [Goals](benchmark-goals.md), [progress](project-progress.md), [rules](tournament-rules.md) and [rights research](licenses.md) explain the broader project and launch conditions.
+
+## Proposed scaling coverage expansion
+
+The [scaling methods proposal](scaling-methods.md) specifies 1,000 preregistered realizations, burned-area endpoints below 1 km² and above 10 km², FIRED-defined large-fire support and additional measurement/uncertainty controls. This is a design proposal; the current draft analytics implementation does not enforce it.

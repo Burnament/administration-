@@ -1,0 +1,78 @@
+name: Run reviewed FARSITE job on JS2
+on:
+  workflow_dispatch:
+    inputs:
+      model_commit:
+        description: Full reviewed Burnament/farsite commit
+        required: true
+      job_id:
+        description: Existing staged job directory ID on the persistent JS2 volume
+        required: true
+      job_sha256:
+        description: SHA256 of the immutable staged job.json
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: burnament-js2-farsite
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate dispatch and configured operator routing
+        env:
+          MODEL_COMMIT: ${{ inputs.model_commit }}
+          JOB_ID: ${{ inputs.job_id }}
+          JOB_SHA: ${{ inputs.job_sha256 }}
+          ENABLED: ${{ vars.JS2_ENABLED }}
+          JOB_ROOT: ${{ vars.JS2_JOB_ROOT }}
+        run: |
+          python - <<'PY'
+          import os,re
+          if os.environ['ENABLED'] != 'true': raise SystemExit('JS2 is not enabled. Configure an existing authorized runner and persistent job root first.')
+          if not re.fullmatch('[0-9a-f]{40}',os.environ['MODEL_COMMIT']): raise SystemExit('Pin the reviewed model commit')
+          if not re.fullmatch('[0-9a-f]{64}',os.environ['JOB_SHA']): raise SystemExit('Pin the staged job digest')
+          if not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_-]{0,79}',os.environ['JOB_ID']): raise SystemExit('Invalid job ID')
+          if not os.environ['JOB_ROOT'].startswith('/'): raise SystemExit('Configure an absolute persistent job root')
+          PY
+  compute:
+    needs: validate
+    runs-on: [self-hosted, linux, x64, burnament-js2]
+    timeout-minutes: 2880
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Burnament/farsite
+          ref: ${{ inputs.model_commit }}
+          path: model
+          persist-credentials: false
+      - name: Verify the staged job before building the native engine
+        env:
+          JOB_ROOT: ${{ vars.JS2_JOB_ROOT }}
+          JOB_ID: ${{ inputs.job_id }}
+          JOB_SHA: ${{ inputs.job_sha256 }}
+          MODEL_COMMIT: ${{ inputs.model_commit }}
+        run: python3 control/automation/js2_farsite.py verify --staging "$JOB_ROOT/incoming/$JOB_ID" --job-sha256 "$JOB_SHA" --model-commit "$MODEL_COMMIT"
+      - name: Build pinned CPU-native container on JS2
+        run: docker build -f model/containers/native/Dockerfile -t burnament-farsite-js2:job model
+      - name: Execute the long simulation in the JS2 container
+        env:
+          JOB_ROOT: ${{ vars.JS2_JOB_ROOT }}
+          JOB_ID: ${{ inputs.job_id }}
+          JOB_SHA: ${{ inputs.job_sha256 }}
+          MODEL_COMMIT: ${{ inputs.model_commit }}
+        run: python3 control/automation/js2_farsite.py execute --staging "$JOB_ROOT/incoming/$JOB_ID" --output "$JOB_ROOT/runs/$JOB_ID" --job-sha256 "$JOB_SHA" --model-commit "$MODEL_COMMIT" --image burnament-farsite-js2:job
+      - name: Return small job evidence to administration
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: farsite-js2-${{ inputs.job_id }}
+          path: |
+            ${{ vars.JS2_JOB_ROOT }}/runs/${{ inputs.job_id }}/job-result.json
+            ${{ vars.JS2_JOB_ROOT }}/runs/${{ inputs.job_id }}/native-process.json
+          if-no-files-found: warn

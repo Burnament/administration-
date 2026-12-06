@@ -35,6 +35,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python automation/org.py collect --output docs/transparency
+      - name: Refresh registered model status
+        if: inputs.role == 'orchestration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python automation/model_status.py --online
       - name: Collect pinned public native readiness metadata
         if: inputs.role == 'analytics'
         env:

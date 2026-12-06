@@ -66,3 +66,7 @@ The [maintenance audit](maintenance.md) records registry/worker/CI corrections, 
 ## Native search follow-through
 
 [Benchmark-specific optimization](optimization.md) records 97 actual native executions, four failures and 72 geometry-checked diagnostic exports across four spread integrations. No probe is promoted into official standings. The [analytics record](https://burnament.github.io/analytics/exploration/) retains configurations, hashes, observed costs and unfulfilled historical/ROI requirements.
+
+## Living model status
+
+The [model status table](model-status.md) is generated from the role registry, model-owned native evidence and admin review gates. It lists new registrations automatically, exposes missing parts and collection errors, and keeps software CI health separate from benchmark readiness. Admin Pages refreshes public commit-pinned evidence every six hours and on update events.

@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [repository-updated]
   schedule:
     - cron: '17 */6 * * *'
 permissions:
