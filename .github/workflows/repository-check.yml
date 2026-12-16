@@ -24,9 +24,9 @@ jobs:
         with:
           repository: Burnament/administration-
           ref: ${{ github.repository == 'Burnament/administration-' && github.sha || 'main' }}
-          path: control
+          path: administration-
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python control/automation/repository_check.py --root target
+      - run: python administration-/automation/repository_check.py --root target

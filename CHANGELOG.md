@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Organization checks
+
+- Check out administration beside the target under its repository name so analytics can load shared examples.
+
 ## 2026-12-06 — FARSITE review and JS2 long jobs
 
 - Prepared a concrete campaign review packet and an admin-owned external CPU-container workflow patterned after the ESIIL/Imageomics self-hosted runner. Added immutable input staging/verification and native resource measurement for at least 60 simulation days. No runner access, host registration, source publishing, campaign ratification or live JS2 execution was performed.

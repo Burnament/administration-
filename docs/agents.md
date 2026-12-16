@@ -38,3 +38,9 @@ next owner. Model execution stays with model repos; orchestration/acceptance wit
 administration; statistics with analytics; public presentation with `public_dashboard`.
 A cross-repository implementation should include a separate record in each affected
 repo. Logs start at protocol adoption; missing earlier history is not evidence of no AI use.
+
+## Shared repository checks
+
+The reusable workflow checks out the repository under test in `target/` and
+administration in the sibling directory `administration-/`. Analytics tests
+read the shared run and request examples from that sibling directory.
