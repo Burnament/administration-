@@ -7,7 +7,7 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["jsonschema[format-nongpl]>=4.26.0,<5", "shapely>=2.2.0,<3", "pyproj>=3.7.2,<4"]
 [project.optional-dependencies]
-dev = ["pytest>=9.2.0,<10", "pytest-cov>=7.1.0,<8", "mkdocs>=1.6.1,<2", "mkdocs-material>=9.8.2,<10"]
+dev = ["pytest>=9.2.0,<10", "pytest-cov>=7.1.0,<8", "mkdocs>=1.6.1,<2", "mkdocs-material>=9.8.3,<10"]
 [project.scripts]
 burnament-admin = "burnament_admin.cli:main"
 [tool.setuptools.packages.find]
