@@ -46,7 +46,7 @@ jobs:
           (cd analytics && pytest)
           (cd public_dashboard && PYTHONPATH=src pytest)
       - run: python administration-/automation/benchmark.py --root . --output benchmark-artifacts --build-sites
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: benchmark-review-${{ github.run_id }}
           path: benchmark-artifacts
